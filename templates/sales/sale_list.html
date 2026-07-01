@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block page_title %}Ventes{% endblock %}
+{% block content %}
+<a href="{% url 'sales:create' %}" class="btn btn-primary mb-3"><i class="fa-solid fa-plus"></i> Nouvelle vente</a>
+<div class="card kpi-card">
+<table class="table table-hover mb-0">
+<thead><tr><th>Facture</th><th>Client</th><th>Employé</th><th>Total</th><th>Bénéfice</th><th>Paiement</th><th>Date</th></tr></thead>
+<tbody>
+{% for s in sales %}
+<tr>
+  <td><a href="{% url 'sales:detail' s.pk %}">{{ s.invoice_number }}</a></td>
+  <td>{{ s.customer|default:"Client de passage" }}</td>
+  <td>{{ s.employee }}</td>
+  <td>{{ s.total_amount|intcomma }} FCFA</td>
+  <td class="text-success">{{ s.profit|intcomma }} FCFA</td>
+  <td>{{ s.get_payment_method_display }}</td>
+  <td>{{ s.created_at|date:"d/m/Y H:i" }}</td>
+</tr>
+{% empty %}<tr><td colspan="7" class="text-center text-muted py-4">Aucune vente.</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

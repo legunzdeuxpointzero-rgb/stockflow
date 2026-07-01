@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block page_title %}Clients{% endblock %}
+{% block content %}
+<a href="{% url 'customers:create' %}" class="btn btn-primary mb-3"><i class="fa-solid fa-plus"></i> Nouveau client</a>
+<div class="card kpi-card">
+<table class="table mb-0">
+<thead><tr><th>Nom</th><th>Téléphone</th><th>Email</th><th>Achats</th><th>Total dépensé</th></tr></thead>
+<tbody>
+{% for c in customers %}
+<tr><td>{{ c.name }}</td><td>{{ c.phone }}</td><td>{{ c.email }}</td><td>{{ c.purchase_count }}</td><td>{{ c.total_spent|intcomma }} FCFA</td></tr>
+{% empty %}<tr><td colspan="5" class="text-center text-muted py-4">Aucun client.</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

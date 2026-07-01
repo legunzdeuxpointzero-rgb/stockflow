@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block page_title %}Marques{% endblock %}
+{% block content %}
+<a href="{% url 'products:brand_create' %}" class="btn btn-primary mb-3">+ Nouvelle marque</a>
+<div class="card kpi-card"><table class="table mb-0"><thead><tr><th>Nom</th></tr></thead>
+<tbody>{% for b in brands %}<tr><td>{{ b.name }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card kpi-card p-4" style="max-width:600px;">
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+{% for field in form %}<div class="mb-3"><label class="form-label">{{ field.label }}</label>{{ field }}</div>{% endfor %}
+<button class="btn btn-primary">Enregistrer</button></form></div>
+{% endblock %}

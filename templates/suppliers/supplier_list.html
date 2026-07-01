@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block page_title %}Fournisseurs{% endblock %}
+{% block content %}
+<a href="{% url 'suppliers:create' %}" class="btn btn-primary mb-3"><i class="fa-solid fa-plus"></i> Nouveau fournisseur</a>
+<div class="card kpi-card">
+<table class="table mb-0">
+<thead><tr><th>Nom</th><th>Téléphone</th><th>Email</th><th>Adresse</th></tr></thead>
+<tbody>
+{% for s in suppliers %}
+<tr><td>{{ s.name }}</td><td>{{ s.phone }}</td><td>{{ s.email }}</td><td>{{ s.address }}</td></tr>
+{% empty %}<tr><td colspan="4" class="text-center text-muted py-4">Aucun fournisseur.</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

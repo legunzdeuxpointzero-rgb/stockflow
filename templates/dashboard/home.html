@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Tableau de bord - StockFlow{% endblock %}
+{% block page_title %}Tableau de bord{% endblock %}
+{% block content %}
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="card kpi-card p-3">
+      <small class="text-muted">Chiffre d'affaires (jour)</small>
+      <div class="kpi-value text-primary">{{ ca_today|floatformat:0|intcomma }} FCFA</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card kpi-card p-3">
+      <small class="text-muted">Chiffre d'affaires (mois)</small>
+      <div class="kpi-value text-primary">{{ ca_month|floatformat:0|intcomma }} FCFA</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card kpi-card p-3">
+      <small class="text-muted">Ventes ce mois</small>
+      <div class="kpi-value">{{ nb_sales_month }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card kpi-card p-3">
+      <small class="text-muted">Produits en stock</small>
+      <div class="kpi-value">{{ total_stock_qty }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card kpi-card p-3">
+      <small class="text-muted">Dépenses du mois</small>
+      <div class="kpi-value text-danger">{{ total_expenses_month|floatformat:0|intcomma }} FCFA</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card kpi-card p-3">
+      <small class="text-muted">Bénéfice brut (mois)</small>
+      <div class="kpi-value text-success">{{ gross_profit_month|floatformat:0|intcomma }} FCFA</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card kpi-card p-3">
+      <small class="text-muted">Bénéfice net (mois)</small>
+      <div class="kpi-value {% if net_profit_month >= 0 %}text-success{% else %}text-danger{% endif %}">
+        {{ net_profit_month|floatformat:0|intcomma }} FCFA
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-8">
+    <div class="card kpi-card p-3">
+      <h6>Ventes des 7 derniers jours</h6>
+      <canvas id="salesChart" height="100"></canvas>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card kpi-card p-3">
+      <h6>Répartition des dépenses (mois)</h6>
+      <canvas id="expenseChart" height="150"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card kpi-card p-3">
+      <h6><i class="fa-solid fa-triangle-exclamation text-danger me-1"></i>Alertes stock faible</h6>
+      {% if low_stock_products %}
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Produit</th><th>Restant</th></tr></thead>
+        <tbody>
+        {% for p in low_stock_products %}
+          <tr><td>{{ p.name }}</td><td><span class="badge badge-low">{{ p.quantity }}</span></td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="text-muted mb-0">Aucune alerte, tout est bien approvisionné.</p>
+      {% endif %}
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card kpi-card p-3">
+      <h6><i class="fa-solid fa-ranking-star text-primary me-1"></i>Top produits vendus (mois)</h6>
+      {% if top_products %}
+      <table class="table table-sm mb-0">
+        <thead><tr><th>Produit</th><th>Qté vendue</th></tr></thead>
+        <tbody>
+        {% for p in top_products %}
+          <tr><td>{{ p.product__name }}</td><td>{{ p.qty }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <p class="text-muted mb-0">Aucune vente ce mois-ci.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+new Chart(document.getElementById('salesChart'), {
+  type: 'line',
+  data: {
+    labels: {{ chart_labels|safe }},
+    datasets: [{
+      label: 'Ventes (FCFA)',
+      data: {{ chart_values|safe }},
+      borderColor: '#2f6fed',
+      backgroundColor: 'rgba(47,111,237,.15)',
+      fill: true,
+      tension: .3
+    }]
+  },
+  options: { plugins: { legend: { display: false } } }
+});
+
+new Chart(document.getElementById('expenseChart'), {
+  type: 'pie',
+  data: {
+    labels: {{ expense_labels|safe }},
+    datasets: [{
+      data: {{ expense_values|safe }},
+      backgroundColor: ['#2f6fed','#f97316','#22c55e','#eab308','#ef4444','#8b5cf6','#14b8a6']
+    }]
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block page_title %}Catégories{% endblock %}
+{% block content %}
+<a href="{% url 'products:category_create' %}" class="btn btn-primary mb-3">+ Nouvelle catégorie</a>
+<div class="card kpi-card"><table class="table mb-0"><thead><tr><th>Nom</th><th>Description</th></tr></thead>
+<tbody>{% for c in categories %}<tr><td>{{ c.name }}</td><td>{{ c.description }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

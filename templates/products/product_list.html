@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Produits - StockFlow{% endblock %}
+{% block page_title %}Produits{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+  <form class="d-flex" method="get">
+    <input type="text" name="q" class="form-control me-2" placeholder="Rechercher (nom, référence, code-barres...)" value="{{ request.GET.q }}">
+    <button class="btn btn-outline-secondary"><i class="fa-solid fa-search"></i></button>
+  </form>
+  <a href="{% url 'products:create' %}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Nouveau produit</a>
+</div>
+<div class="card kpi-card">
+  <table class="table table-hover mb-0">
+    <thead>
+      <tr><th>Produit</th><th>Catégorie</th><th>Marque</th><th>Taille/Couleur</th><th>Prix achat</th><th>Prix vente</th><th>Stock</th><th></th></tr>
+    </thead>
+    <tbody>
+    {% for p in products %}
+      <tr>
+        <td><a href="{% url 'products:detail' p.pk %}">{{ p.name }}</a><br><small class="text-muted">{{ p.reference }}</small></td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.brand }}</td>
+        <td>{{ p.size }} / {{ p.color }}</td>
+        <td>{{ p.purchase_price|intcomma }} FCFA</td>
+        <td>{{ p.sale_price|intcomma }} FCFA</td>
+        <td>{% if p.is_low_stock %}<span class="badge badge-low">{{ p.quantity }}</span>{% else %}{{ p.quantity }}{% endif %}</td>
+        <td><a href="{% url 'products:update' p.pk %}" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-pen"></i></a></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="8" class="text-center text-muted py-4">Aucun produit trouvé.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if is_paginated %}
+<nav class="mt-3"><ul class="pagination">
+  {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">«</a></li>{% endif %}
+  <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+  {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">»</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% endblock %}

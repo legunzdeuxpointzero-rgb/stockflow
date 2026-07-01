@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block page_title %}Nouvelle vente{% endblock %}
+{% block content %}
+<div class="card kpi-card p-4">
+<form method="post">{% csrf_token %}
+  <h6>Informations de la vente</h6>
+  <div class="row mb-4">
+    {% for field in form %}
+    <div class="col-md-4 mb-2">
+      <label class="form-label">{{ field.label }}</label>{{ field }}
+    </div>
+    {% endfor %}
+  </div>
+  <h6>Articles</h6>
+  {{ formset.management_form }}
+  <table class="table" id="items-table">
+    <thead><tr><th>Produit</th><th>Quantité</th><th>Prix unitaire</th><th>Supprimer</th></tr></thead>
+    <tbody>
+    {% for item_form in formset %}
+      <tr>
+        <td>{{ item_form.id }}{{ item_form.product }}</td>
+        <td>{{ item_form.quantity }}</td>
+        <td>{{ item_form.unit_price }}</td>
+        <td>{% if item_form.instance.pk %}{{ item_form.DELETE }}{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <button type="submit" class="btn btn-primary">Enregistrer la vente</button>
+  <a href="{% url 'sales:list' %}" class="btn btn-outline-secondary">Annuler</a>
+</form>
+</div>
+{% endblock %}

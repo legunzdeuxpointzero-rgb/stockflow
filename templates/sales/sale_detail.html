@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block page_title %}Facture {{ sale.invoice_number }}{% endblock %}
+{% block content %}
+<div class="card kpi-card p-4">
+  <div class="d-flex justify-content-between mb-3">
+    <div>
+      <h5>Facture {{ sale.invoice_number }}</h5>
+      <p class="mb-0 text-muted">Client : {{ sale.customer|default:"Client de passage" }}</p>
+      <p class="mb-0 text-muted">Date : {{ sale.created_at|date:"d/m/Y H:i" }}</p>
+      <p class="mb-0 text-muted">Employé : {{ sale.employee }}</p>
+      <p class="mb-0 text-muted">Paiement : {{ sale.get_payment_method_display }}</p>
+    </div>
+    <button class="btn btn-outline-secondary align-self-start" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimer</button>
+  </div>
+  <table class="table">
+    <thead><tr><th>Produit</th><th>Qté</th><th>Prix unitaire</th><th>Sous-total</th></tr></thead>
+    <tbody>
+    {% for item in sale.items.all %}
+      <tr><td>{{ item.product }}</td><td>{{ item.quantity }}</td><td>{{ item.unit_price|intcomma }} FCFA</td><td>{{ item.subtotal|intcomma }} FCFA</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <div class="text-end">
+    <p>Sous-total : {{ sale.subtotal|intcomma }} FCFA</p>
+    <p>Réduction : {{ sale.discount|intcomma }} FCFA</p>
+    <h5>Total : {{ sale.total_amount|intcomma }} FCFA</h5>
+    <p class="text-success">Bénéfice : {{ sale.profit|intcomma }} FCFA</p>
+  </div>
+</div>
+{% endblock %}

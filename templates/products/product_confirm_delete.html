@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card kpi-card p-4" style="max-width:500px;">
+  <p>Confirmer la suppression de <strong>{{ object }}</strong> ?</p>
+  <form method="post">{% csrf_token %}
+    <button class="btn btn-danger">Supprimer</button>
+    <a href="{% url 'products:list' %}" class="btn btn-outline-secondary">Annuler</a>
+  </form>
+</div>
+{% endblock %}
